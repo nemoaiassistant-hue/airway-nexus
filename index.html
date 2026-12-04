@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airway Clinic — Nexus UI sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030308;--ink:#f0f0f5;--mut:#8a8a9a;--cyan:#38bdf8;--vio:#a78bfa}
+*{margin:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+.mono{font-family:'Space Mono',monospace}a{text-decoration:none;color:inherit}
+#meteors{position:fixed;inset:0;z-index:0}
+.content{position:relative;z-index:1}.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.brand .g{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--vio));display:grid;place-items:center;color:#030308;font-weight:800}
+.links{display:flex;gap:26px;font-size:14px;color:var(--mut)}.links a:hover{color:var(--cyan)}
+/* glow button */
+.glow{position:relative;background:linear-gradient(135deg,var(--cyan),var(--vio));color:#030308;font-weight:700;font-size:14px;padding:12px 26px;border-radius:999px;display:inline-block;box-shadow:0 0 24px rgba(56,189,248,.4)}
+.glow:hover{box-shadow:0 0 40px rgba(167,139,250,.6)}
+.hero{min-height:94vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:60px 0}
+.kick{font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:var(--cyan);margin-bottom:28px}
+h1{font-size:clamp(42px,7.5vw,82px);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+h1 .grad{background:linear-gradient(120deg,var(--cyan),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:26px auto 0;color:var(--mut);font-size:18px;max-width:560px;line-height:1.6}
+.actions{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.ghost{border:1px solid rgba(255,255,255,.18);padding:12px 26px;border-radius:999px;font-size:14px;font-weight:600}.ghost:hover{border-color:var(--cyan)}
+section{padding:90px 0}
+.head{text-align:center;max-width:600px;margin:0 auto 56px}
+.head .k{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.head h2{font-size:clamp(28px,4.5vw,46px);font-weight:700;letter-spacing:-.02em}.head p{margin-top:14px;color:var(--mut)}
+/* nebula glass 3D tilt cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;perspective:1400px}
+.nebula{position:relative;border-radius:22px;padding:34px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px);transform-style:preserve-3d;transition:transform .2s cubic-bezier(.2,.7,.3,1.4);will-change:transform}
+.nebula .edge{position:absolute;inset:0;border-radius:22px;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(56,189,248,.28),rgba(167,139,250,.12) 40%,transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.nebula:hover .edge{opacity:1}
+.nebula .ic{width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(167,139,250,.22));border:1px solid rgba(56,189,248,.25);display:grid;place-items:center;font-size:21px;margin-bottom:20px;transform:translateZ(36px)}
+.nebula h3{font-size:19px;font-weight:600;margin-bottom:10px;transform:translateZ(28px)}.nebula p{color:var(--mut);font-size:14px;line-height:1.6;transform:translateZ(18px)}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:820px;margin:0 auto}
+.pc{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:30px;display:flex;gap:18px;align-items:center;backdrop-filter:blur(12px)}
+.pc .av{width:62px;height:62px;border-radius:16px;background:linear-gradient(135deg,var(--cyan),var(--vio));color:#030308;font-weight:800;font-size:21px;display:grid;place-items:center;flex-shrink:0}
+.pc h3{font-size:18px;font-weight:600}.pc .r{color:var(--cyan);font-size:13px;margin:4px 0 6px}.pc p{color:var(--mut);font-size:13px;line-height:1.5}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:740px;margin:0 auto}
+.tier{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:38px;text-align:center;backdrop-filter:blur(12px)}
+.tier.hot{background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(167,139,250,.12));border:1px solid rgba(56,189,248,.4);box-shadow:0 0 40px rgba(56,189,248,.15)}
+.tier .nm{font-size:14px;color:var(--mut)}.tier .amt{font-size:46px;font-weight:800;margin:12px 0}.tier .amt small{font-size:18px}
+.tier.hot .amt{background:linear-gradient(120deg,var(--cyan),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tier p{font-size:14px;color:var(--mut);line-height:1.5}
+.final{text-align:center;padding:110px 0}.final h2{font-size:clamp(30px,5vw,54px);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.final p{color:var(--mut);max-width:440px;margin:0 auto 32px}
+footer{border-top:1px solid rgba(255,255,255,.07);padding:36px 0;text-align:center;color:var(--mut);font-size:13px;position:relative;z-index:1}
+footer .cy{color:var(--cyan)}
+@media(max-width:640px){.links{display:none}}
+</style>
+</head>
+<body>
+<canvas id="meteors"></canvas>
+<div class="content">
+<div class="wrap">
+<nav><div class="brand"><span class="g">A</span> Airway Clinic</div><div class="links"><a href="#care">Care</a><a href="#team">Team</a><a href="#pricing">Pricing</a></div><a class="glow" href="#contact">Book consult</a></nav>
+<div class="hero">
+  <div class="kick mono">Airway dentistry · Sweden</div>
+  <h1>Your health,<br>in <span class="grad">motion.</span></h1>
+  <p>We treat the root causes of poor breathing, sleep and facial development. Hover the cards — spring physics, alive.</p>
+  <div class="actions"><a class="glow" href="#contact">Start your assessment</a><a class="ghost" href="#care">Explore care</a></div>
+</div>
+<section id="care"><div class="head"><div class="k mono">What we treat</div><h2>Six disciplines, one airway</h2><p>Nebula glass cards with luminous edges that follow your cursor.</p></div>
+  <div class="grid" id="cards"></div>
+</section>
+<section id="team"><div class="head"><div class="k mono">Your team</div><h2>Expert, personal care</h2></div>
+  <div class="team">
+    <div class="pc"><div class="av">SH</div><div><h3>Dr. Sia Hakimmaani</h3><div class="r">Lead Clinician</div><p>Airway-focused dentist leading every plan with a whole-body view of health.</p></div></div>
+    <div class="pc"><div class="av">JG</div><div><h3>Jessica Gorlee</h3><div class="r">OMFT Therapist</div><p>Orofacial myofunctional therapist guiding lasting muscle retraining.</p></div></div>
+  </div>
+</section>
+<section id="pricing"><div class="head"><div class="k mono">Pricing</div><h2>Myofunctional programmes</h2></div>
+  <div class="price">
+    <div class="tier"><div class="nm">Child programme</div><div class="amt">25,000 <small>SEK</small></div><p>Guided therapy for growing patients, with parent support.</p></div>
+    <div class="tier hot"><div class="nm">Adult programme</div><div class="amt">35,000 <small>SEK</small></div><p>Comprehensive retraining for lasting breathing and sleep gains.</p></div>
+  </div>
+</section>
+<section class="final" id="contact"><h2>Ready to breathe easier?</h2><p>Begin with a consultation. We'll assess your airway and map a personalised plan.</p><a class="glow" href="https://airwayclinic.se">Book at airwayclinic.se</a></section>
+</div>
+<footer>Airway Clinic · <span class="cy">airwayclinic.se</span> · Design sample by Cloud Hak · Nexus UI</footer>
+</div>
+<script>
+const care=[['🌱','Growth Guidance','Early intervention to guide jaw and facial development in children.'],['👅','Myofunctional Therapy','Retraining breathing, tongue posture and swallow patterns.'],['😴','Airway & Sleep','Optimising breathing and sleep quality for all ages.'],['🦴','ALF Therapy','Advanced lightwire functionals for gentle cranial alignment.'],['⚙️','JFO','Jaw function orthopedics to restore balanced movement.'],['💆','TMJ Care','Relief for jaw joint tension, clicking and pain.']];
+const g=document.getElementById('cards');
+care.forEach(([i,t,d])=>{const c=document.createElement('div');c.className='nebula';c.innerHTML=`<div class="edge"></div><div class="ic">${i}</div><h3>${t}</h3><p>${d}</p>`;
+c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');const rx=((y/r.height)-.5)*-14,ry=((x/r.width)-.5)*14;c.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`});
+c.addEventListener('mouseleave',()=>c.style.transform='rotateX(0) rotateY(0) scale(1)');g.appendChild(c)});
+// meteors + sparkles
+const cv=document.getElementById('meteors'),cx=cv.getContext('2d');let W,H;function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+const meteors=Array.from({length:14},()=>({x:Math.random()*W,y:Math.random()*H,len:80+Math.random()*160,sp:6+Math.random()*8,ang:Math.PI/4,o:Math.random()}));
+const sparks=Array.from({length:60},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4,t:Math.random()*6}));
+function draw(t){cx.clearRect(0,0,W,H);
+sparks.forEach(s=>{const a=.2+.5*Math.abs(Math.sin(t*.001+s.t));cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fillStyle=`rgba(167,139,250,${a})`;cx.fill()});
+meteors.forEach(m=>{m.x+=Math.cos(m.ang)*m.sp;m.y+=Math.sin(m.ang)*m.sp;if(m.x>W+200||m.y>H+200){m.x=Math.random()*W*.5-100;m.y=-100;m.o=Math.random()}
+const tx=m.x-Math.cos(m.ang)*m.len,ty=m.y-Math.sin(m.ang)*m.len;const gr=cx.createLinearGradient(m.x,m.y,tx,ty);gr.addColorStop(0,`rgba(56,189,248,${.7*m.o+.2})`);gr.addColorStop(1,'transparent');
+cx.strokeStyle=gr;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(m.x,m.y);cx.lineTo(tx,ty);cx.stroke();
+cx.beginPath();cx.arc(m.x,m.y,2,0,7);cx.fillStyle=`rgba(224,242,254,${.8*m.o+.2})`;cx.fill()});
+requestAnimationFrame(draw)}requestAnimationFrame(draw);
+</script>
+</body>
+</html>
